@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atacarejo do Vale · Preço de atacado, compra de varejo</title>
+<meta name="description" content="Atacarejo do Vale: ofertas da semana, encarte digital, preço de atacado a partir de poucas unidades e pedido pelo WhatsApp.">
+<meta name="theme-color" content="#ffd400">
+<meta property="og:title" content="Atacarejo do Vale · Ofertão da Semana">
+<meta property="og:description" content="Preço de atacado a partir de poucas unidades. Monte seu pedido e mande pelo WhatsApp.">
+<meta property="og:image" content="/assets/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fontes/BarlowCondensed-ExtraBoldItalic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fontes/Barlow-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/img/cesta.webp" as="image">
+<link rel="stylesheet" href="/estilo.css">
+<script>
+  // abertura: no máximo 1x por sessão (?intro força)
+  (function(){var f=/[?&]intro\b/.test(location.search),v=false;try{v=sessionStorage.getItem('av_intro')}catch(e){}
+  var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if((!v||f)&&!r&&!/[?&]p=/.test(location.search))document.documentElement.classList.add('com-intro');})();
+</script>
+</head>
+<body>
+
+<!-- ABERTURA: logo toca sozinho e para -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-faixa"></div>
+  <div class="intro-marca">
+    <span class="logo-a">Atacarejo</span>
+    <span class="logo-b">do Vale</span>
+    <svg class="intro-traco" viewBox="0 0 300 24" preserveAspectRatio="none"><path d="M4 18 C 90 4, 210 2, 296 10"/></svg>
+  </div>
+  <div class="intro-voa">
+    <img src="/assets/p/banana.webp" alt=""><img src="/assets/p/oleo.webp" alt=""><img src="/assets/p/leite-cx.webp" alt=""><img src="/assets/p/maca.webp" alt="">
+  </div>
+</div>
+
+<a class="pular" href="#principal">Pular para o conteúdo</a>
+
+<!-- BARRA DE CIMA -->
+<div class="barra-loja">
+  <div class="cont barra-loja-in">
+    <button class="escolher-loja" type="button" data-abre="lojas-modal">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      <span id="loja-atual">Loja Centro</span>
+      <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <a class="atendimento" id="link-atendimento" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8 8 0 0 0-8 8v5a3 3 0 0 0 3 3h1v-7H6v-1a6 6 0 0 1 12 0v1h-2v7h2v1h-5v2h5a2 2 0 0 0 2-2v-9a8 8 0 0 0-8-8z"/></svg>
+      Atendimento
+    </a>
+  </div>
+</div>
+
+<!-- CABEÇALHO -->
+<header class="topo" id="topo">
+  <div class="cont topo-in">
+    <a class="logo" href="/" aria-label="Atacarejo do Vale, início">
+      <span class="logo-a">Atacarejo</span><span class="logo-b">do Vale</span>
+      <svg class="logo-traco" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 90 4, 210 2, 296 10"/></svg>
+    </a>
+    <form class="busca" role="search" id="busca">
+      <label class="sr" for="busca-campo">Buscar produtos</label>
+      <input id="busca-campo" type="search" placeholder="Buscar produtos" autocomplete="off">
+      <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+    </form>
+    <div class="topo-acoes">
+      <button class="entrar" type="button" data-abre="clube-modal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        <span>Clube</span>
+      </button>
+      <span class="divisor" aria-hidden="true"></span>
+      <button class="carrinho-btn" type="button" id="abrir-carrinho" aria-label="Abrir carrinho">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h2.6l2.4 11.2h10.8l2.2-8H6.3"/><circle cx="9.5" cy="19.5" r="1.6"/><circle cx="17" cy="19.5" r="1.6"/></svg>
+        <span class="contador" id="contador" hidden>0</span>
+      </button>
+    </div>
+  </div>
+  <nav class="menu" aria-label="Principal">
+    <div class="cont menu-in">
+      <div class="dep-wrap">
+        <button class="menu-item dep-btn" type="button" id="dep-btn" aria-expanded="false" aria-controls="dep-lista">Departamentos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="dep-lista" id="dep-lista" hidden></ul>
+      </div>
+      <a class="menu-item" href="#ofertas">Ofertas</a>
+      <a class="menu-item" href="#encarte" data-abre="encarte-modal">Encarte</a>
+      <a class="menu-item" href="#lojas">Lojas</a>
+      <a class="menu-item" href="#clube">Clube do Vale</a>
+    </div>
+  </nav>
+</header>
+
+<main id="principal">
+
+  <!-- OFERTÃO: rolagem cinematográfica, os produtos caem na cesta -->
+  <section class="cine" id="cine" aria-label="Ofertão da Semana">
+    <div class="cine-palco">
+      <div class="cont">
+        <div class="banner" id="banner">
+          <div class="banner-raios" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="banner-texto">
+            <p class="banner-pre">Toda semana, preço de atacarejo</p>
+            <h1 class="banner-titulo"><span class="t1">Ofertão</span><span class="t2">da Semana</span></h1>
+            <p class="banner-sub">Leve mais, pague menos: <b>preço de atacado a partir de poucas unidades</b>.</p>
+            <a class="btn-branco" href="#ofertas">Ver ofertas</a>
+          </div>
+          <div class="banner-cesta">
+            <img class="cesta" src="/assets/img/cesta.webp" alt="Cesta de compras com arroz, óleo, bananas, leite, pão, carne e maçãs" width="940" height="752">
+          </div>
+          <div class="voadores" id="voadores" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="cine-dica" aria-hidden="true">role para encher a cesta</p>
+    </div>
+  </section>
+
+  <!-- MAIS VENDIDOS -->
+  <section class="secao" id="ofertas">
+    <div class="cont">
+      <div class="secao-cab">
+        <h2 class="titulo-sec">Mais vendidos</h2>
+        <p class="secao-nota"><span class="selo-atac">ATACADO</span> a partir da quantidade indicada, cada unidade sai mais barata.</p>
+      </div>
+      <div class="grade" id="grade-vendidos"></div>
+    </div>
+  </section>
+
+  <!-- BANNERS: ENCARTE E CLUBE -->
+  <section class="secao secao-banners">
+    <div class="cont banners">
+      <a class="b-encarte" id="encarte" href="#encarte" data-abre="encarte-modal">
+        <div class="b-encarte-txt">
+          <h2><span>Encarte</span><span class="amarelo">Digital</span></h2>
+          <span class="btn-branco pequeno">Abrir encarte <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+        <div class="b-encarte-folha" aria-hidden="true">
+          <div class="folha f2"></div>
+          <div class="folha f1">
+            <div class="folha-topo"><b>Atacarejo</b> do Vale</div>
+            <div class="folha-faixa">OFERTAS</div>
+            <div class="folha-itens">
+              <div><img src="/assets/p/carne.webp" alt=""><em>37,90</em></div>
+              <div><img src="/assets/p/banana.webp" alt=""><em>4,49</em></div>
+              <div><img src="/assets/p/oleo.webp" alt=""><em>6,49</em></div>
+              <div><img src="/assets/p/maca.webp" alt=""><em>8,99</em></div>
+            </div>
+          </div>
+        </div>
+      </a>
+      <a class="b-clube" id="clube" href="#clube" data-abre="clube-modal">
+        <div class="b-clube-txt">
+          <h2><span>Clube</span><span class="vermelho">do Vale</span></h2>
+          <span class="btn-branco pequeno">Participar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+        <img class="b-clube-foto" src="/assets/img/clube.webp" alt="Cliente sorrindo com o cartão do Clube do Vale" width="574" height="444" loading="lazy">
+      </a>
+    </div>
+  </section>
+
+  <!-- TODOS OS PRODUTOS / DEPARTAMENTOS -->
+  <section class="secao" id="produtos">
+    <div class="cont">
+      <div class="secao-cab">
+        <h2 class="titulo-sec" id="titulo-produtos">Todos os produtos</h2>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por departamento"></div>
+      <p class="vazio" id="vazio" hidden>Nenhum produto encontrado. Tente outra palavra ou <a href="#" id="chamar-busca" target="_blank" rel="noopener">pergunte no WhatsApp</a>.</p>
+      <div class="grade" id="grade-todos"></div>
+    </div>
+  </section>
+
+  <!-- COMO COMPRAR -->
+  <section class="secao como">
+    <div class="cont como-in">
+      <div class="como-passo"><b>1</b><h3>Monte o carrinho</h3><p>Toque no <span class="mais-ic">+</span> dos produtos. Na quantidade de atacado, o preço cai sozinho.</p></div>
+      <div class="como-passo"><b>2</b><h3>Mande pelo WhatsApp</h3><p>O pedido chega pronto para a loja, com a foto de cada item.</p></div>
+      <div class="como-passo"><b>3</b><h3>Retire ou receba</h3><p>A loja confirma o pedido, o total e a forma de entrega pelo WhatsApp.</p></div>
+    </div>
+  </section>
+
+  <!-- LOJAS -->
+  <section class="secao" id="lojas">
+    <div class="cont">
+      <h2 class="titulo-sec">Nossas lojas</h2>
+      <div class="lojas" id="lojas-lista"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="cont rodape-in">
+    <a class="logo logo-rodape" href="/" aria-label="Atacarejo do Vale, início">
+      <span class="logo-a">Atacarejo</span><span class="logo-b">do Vale</span>
+      <svg class="logo-traco" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 90 4, 210 2, 296 10"/></svg>
+    </a>
+    <a class="rod-col" href="#lojas">
+      <strong>Nossas lojas</strong>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+    </a>
+    <a class="rod-col" id="rod-atendimento" href="#" target="_blank" rel="noopener">
+      <strong>Atendimento</strong>
+      <span class="rod-zap" id="rod-zap"></span>
+    </a>
+    <div class="rod-col">
+      <strong>Redes sociais</strong>
+      <span class="rod-redes">Em breve</span>
+    </div>
+  </div>
+  <p class="cont rod-aviso">Fotos e preços ilustrativos, sujeitos a confirmação da loja no WhatsApp. Ofertas enquanto durarem os estoques.</p>
+</footer>
+
+<!-- WhatsApp flutuante -->
+<a class="zap-flutuante" id="zap-flutuante" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6 0-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.4 3.6 5.8 5c2.2.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg>
+</a>
+
+<!-- CARRINHO -->
+<div class="gaveta" id="carrinho" role="dialog" aria-modal="true" aria-labelledby="car-titulo" hidden>
+  <div class="gaveta-fundo" data-fecha></div>
+  <div class="gaveta-painel">
+    <div class="gaveta-cab">
+      <h2 id="car-titulo">Seu carrinho</h2>
+      <button class="fechar" type="button" data-fecha aria-label="Fechar carrinho">×</button>
+    </div>
+    <div class="car-corpo" id="car-corpo"></div>
+    <form class="car-pe" id="car-form" hidden>
+      <div class="car-totais" id="car-totais"></div>
+      <fieldset class="car-entrega">
+        <legend>Como quer receber?</legend>
+        <label><input type="radio" name="entrega" value="Retirar na loja" checked> Retirar na loja</label>
+        <label><input type="radio" name="entrega" value="Entrega"> Entrega</label>
+      </fieldset>
+      <label class="campo"><span>Seu nome</span><input name="nome" required maxlength="60" autocomplete="name"></label>
+      <label class="campo" id="campo-end" hidden><span>Endereço para entrega</span><input name="endereco" maxlength="140" autocomplete="street-address"></label>
+      <label class="campo"><span>Pagamento</span>
+        <select name="pagamento"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select>
+      </label>
+      <button class="btn-zap" type="submit">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.8 15.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6 0-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.4 3.6 5.8 5c2.2.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg>
+        Enviar pedido pelo WhatsApp
+      </button>
+      <p class="car-aviso">A loja confirma preços e disponibilidade antes de fechar.</p>
+    </form>
+  </div>
+</div>
+
+<!-- PRODUTO -->
+<div class="modal" id="produto-modal" role="dialog" aria-modal="true" aria-labelledby="pm-nome" hidden>
+  <div class="modal-fundo" data-fecha></div>
+  <div class="modal-caixa modal-produto">
+    <button class="fechar" type="button" data-fecha aria-label="Fechar">×</button>
+    <div id="pm-conteudo"></div>
+  </div>
+</div>
+
+<!-- ENCARTE -->
+<div class="modal" id="encarte-modal" role="dialog" aria-modal="true" aria-labelledby="enc-titulo" hidden>
+  <div class="modal-fundo" data-fecha></div>
+  <div class="modal-caixa modal-encarte">
+    <button class="fechar" type="button" data-fecha aria-label="Fechar encarte">×</button>
+    <div class="encarte" id="encarte-folha">
+      <div class="enc-topo">
+        <div class="logo logo-enc"><span class="logo-a">Atacarejo</span><span class="logo-b">do Vale</span></div>
+        <h2 id="enc-titulo">Ofertas da Semana</h2>
+      </div>
+      <div class="enc-grade" id="enc-grade"></div>
+      <p class="enc-rodape">Preços de atacado valem a partir da quantidade indicada. Fotos ilustrativas. Ofertas enquanto durarem os estoques.</p>
+    </div>
+    <div class="enc-acoes">
+      <a class="btn-zap" id="enc-compartilhar" href="#" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+      <button class="btn-azul" type="button" id="enc-imprimir">Imprimir</button>
+    </div>
+  </div>
+</div>
+
+<!-- CLUBE -->
+<div class="modal" id="clube-modal" role="dialog" aria-modal="true" aria-labelledby="clube-titulo" hidden>
+  <div class="modal-fundo" data-fecha></div>
+  <div class="modal-caixa modal-clube">
+    <button class="fechar" type="button" data-fecha aria-label="Fechar">×</button>
+    <h2 id="clube-titulo"><span>Clube</span> <span class="vermelho">do Vale</span></h2>
+    <p>Receba as ofertas da semana primeiro, direto no seu WhatsApp. É grátis.</p>
+    <form id="clube-form">
+      <label class="campo"><span>Seu nome</span><input name="nome" required maxlength="60" autocomplete="name"></label>
+      <label class="campo"><span>Bairro ou cidade</span><input name="bairro" maxlength="60"></label>
+      <button class="btn-zap" type="submit">Quero participar</button>
+      <p class="car-aviso">Seus dados vão só para o WhatsApp da loja. Para sair, é só pedir por lá.</p>
+    </form>
+  </div>
+</div>
+
+<!-- LOJAS (escolher) -->
+<div class="modal" id="lojas-modal" role="dialog" aria-modal="true" aria-labelledby="lm-titulo" hidden>
+  <div class="modal-fundo" data-fecha></div>
+  <div class="modal-caixa">
+    <button class="fechar" type="button" data-fecha aria-label="Fechar">×</button>
+    <h2 id="lm-titulo">Escolha sua loja</h2>
+    <div id="lm-lista" class="lm-lista"></div>
+  </div>
+</div>
+
+<div class="aviso-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
