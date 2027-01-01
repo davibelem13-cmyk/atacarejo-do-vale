@@ -5,7 +5,7 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var porId = {}; P.forEach(function (p) { porId[p.id] = p; });
-  var reduz = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduz = false;
   var ORIGEM = location.origin;
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
